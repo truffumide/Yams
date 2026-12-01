@@ -53,10 +53,10 @@ tr.tot td{padding:12px 4px}
 </main>
 <script>
 window.onerror=function(m,s,l){var d=document.createElement("pre");d.style.cssText="color:#c8372d;white-space:pre-wrap;font-size:13px;padding:8px";d.textContent="Erreur : "+m+" (ligne "+l+")";document.body.appendChild(d)};
-var UP=["1","2","3","4","5","6"],LOW=["Brelan","Carré","Full","Petite suite","Grande suite","Yams","Petite chance","Grande chance"];
+var UP=["1","2","3","4","5","6"],LOW=["Brelan","Carré","Full","Grande suite","Petite suite","Yams","Grande chance","Petite chance"];
 var ROWS=UP.concat(LOW),KEY="yams-v2",MAX=6;
 // Points fixes des cases à cocher (index de ligne : points). Modifie les valeurs ici.
-var FIX={6:28,7:35,8:25,9:30,10:40,11:50};
+var FIX={6:28,7:35,8:25,9:40,10:30,11:50};
 var st={n:2,names:["Joueur 1","Joueur 2","Joueur 3","Joueur 4","Joueur 5","Joueur 6"],s:{}};
 try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&p.n)st=p}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
