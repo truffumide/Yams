@@ -1,109 +1,320 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Yam’s">
-<title>Yam’s – feuille de score</title>
-<style>
-:root{--bg:#e9edf2;--card:#fff;--ink:#1c2733;--mute:#6b7a8a;--line:#d3dae2;--acc:#c8372d;--sum:#f1f4f8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light dark}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11161c;--card:#1a222b;--ink:#e6ebf0;--mute:#8b9aa9;--line:#2c3744;--acc:#ef6a5f;--sum:#212b36}}
-:root[data-theme="dark"]{--bg:#11161c;--card:#1a222b;--ink:#e6ebf0;--mute:#8b9aa9;--line:#2c3744;--acc:#ef6a5f;--sum:#212b36}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Helvetica Neue",Arial,sans-serif}
-main{max-width:640px;margin:0 auto;padding:14px 12px 40px}
-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
-h1{font-size:22px;margin:0;font-weight:700;letter-spacing:-.01em}
-h1 i{display:inline-block;width:.6em;height:.6em;border-radius:50%;background:var(--acc);margin-right:8px;vertical-align:baseline}
-.bar{display:flex;gap:8px;align-items:center}
-select,button{font:inherit;font-size:16px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-button{cursor:pointer}
-button.reset{color:var(--acc);border-color:var(--acc)}
-.wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}
-table{border-collapse:collapse;width:100%}
-th,td{border-bottom:1px solid var(--line);padding:0;text-align:center}
-th.l,td.l{text-align:left;padding:10px 12px;position:sticky;left:0;background:var(--card);white-space:nowrap;font-weight:500;z-index:1}
-thead th{font-weight:600}
-thead input{width:100%;min-width:76px;border:0;background:transparent;color:var(--ink);font:inherit;font-weight:700;font-size:16px;text-align:center;padding:12px 4px}
-td input{width:100%;min-width:76px;border:0;background:transparent;color:var(--ink);font:inherit;font-size:18px;text-align:center;padding:11px 4px}
-button.cell{width:100%;min-width:76px;border:0;background:transparent;color:var(--mute);font:inherit;font-size:20px;padding:11px 4px;border-radius:0}
-button.cell[data-s="ok"]{color:var(--ink);font-weight:700}
-button.cell[data-s="x"]{color:var(--acc)}
-td input:focus,thead input:focus{outline:2px solid var(--acc);outline-offset:-2px;border-radius:6px}
-tr.sum td,tr.sum th.l{background:var(--sum);font-weight:600}
-tr.sum td{padding:10px 4px}
-tr.tot td,tr.tot th.l{background:var(--ink);color:var(--bg);font-size:20px;font-weight:700;border:0}
-tr.tot td{padding:12px 4px}
-.hint{color:var(--mute);font-size:13px;margin-top:10px}
-.wrap tr td,.wrap thead th:not(.l){border-left:2px solid var(--mute)}
-</style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Yam’s">
+    <title>Yam’s – feuille de score</title>
+    <style>
+        :root {
+            --bg: #e9edf2;
+            --card: #fff;
+            --ink: #1c2733;
+            --mute: #6b7a8a;
+            --line: #d3dae2;
+            --acc: #c8372d;
+            --sum: #f1f4f8;
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+            color-scheme: light dark
+        }
+
+        @media (prefers-color-scheme:dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #11161c;
+                --card: #1a222b;
+                --ink: #e6ebf0;
+                --mute: #8b9aa9;
+                --line: #2c3744;
+                --acc: #ef6a5f;
+                --sum: #212b36
+            }
+        }
+
+        :root[data-theme="dark"] {
+            --bg: #11161c;
+            --card: #1a222b;
+            --ink: #e6ebf0;
+            --mute: #8b9aa9;
+            --line: #2c3744;
+            --acc: #ef6a5f;
+            --sum: #212b36
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font-family: -apple-system, "Helvetica Neue", Arial, sans-serif
+        }
+
+        main {
+            max-width: 640px;
+            margin: 0 auto;
+            padding: 14px 12px 40px
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px
+        }
+
+        h1 {
+            font-size: 22px;
+            margin: 0;
+            font-weight: 700;
+            letter-spacing: -.01em
+        }
+
+        h1 i {
+            display: inline-block;
+            width: .6em;
+            height: .6em;
+            border-radius: 50%;
+            background: var(--acc);
+            margin-right: 8px;
+            vertical-align: baseline
+        }
+
+        .bar {
+            display: flex;
+            gap: 8px;
+            align-items: center
+        }
+
+        select,
+        button {
+            font: inherit;
+            font-size: 16px;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--line);
+            background: var(--card);
+            color: var(--ink)
+        }
+
+        button {
+            cursor: pointer
+        }
+
+        button.reset {
+            color: var(--acc);
+            border-color: var(--acc)
+        }
+
+        .wrap {
+            overflow-x: auto;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 12px
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%
+        }
+
+        th,
+        td {
+            border-bottom: 1px solid var(--line);
+            padding: 0;
+            text-align: center
+        }
+
+        th.l,
+        td.l {
+            text-align: left;
+            padding: 10px 12px;
+            position: sticky;
+            left: 0;
+            background: var(--card);
+            white-space: nowrap;
+            font-weight: 500;
+            z-index: 1
+        }
+
+        thead th {
+            font-weight: 600
+        }
+
+        thead input {
+            width: 100%;
+            min-width: 76px;
+            border: 0;
+            background: transparent;
+            color: var(--ink);
+            font: inherit;
+            font-weight: 700;
+            font-size: 16px;
+            text-align: center;
+            padding: 12px 4px
+        }
+
+        td input {
+            width: 100%;
+            min-width: 76px;
+            border: 0;
+            background: transparent;
+            color: var(--ink);
+            font: inherit;
+            font-size: 18px;
+            text-align: center;
+            padding: 11px 4px
+        }
+
+        button.cell {
+            width: 100%;
+            min-width: 76px;
+            border: 0;
+            background: transparent;
+            color: var(--mute);
+            font: inherit;
+            font-size: 20px;
+            padding: 11px 4px;
+            border-radius: 0
+        }
+
+        button.cell[data-s="ok"] {
+            color: var(--ink);
+            font-weight: 700
+        }
+
+        button.cell[data-s="x"] {
+            color: var(--acc)
+        }
+
+        td input:focus,
+        thead input:focus {
+            outline: 2px solid var(--acc);
+            outline-offset: -2px;
+            border-radius: 6px
+        }
+
+        tr.sum td,
+        tr.sum th.l {
+            background: var(--sum);
+            font-weight: 600
+        }
+
+        tr.sum td {
+            padding: 10px 4px
+        }
+
+        tr.tot td,
+        tr.tot th.l {
+            background: var(--ink);
+            color: var(--bg);
+            font-size: 20px;
+            font-weight: 700;
+            border: 0
+        }
+
+        tr.tot td {
+            padding: 12px 4px
+        }
+
+        .hint {
+            color: var(--mute);
+            font-size: 13px;
+            margin-top: 10px
+        }
+
+        .wrap tr td,
+        .wrap thead th:not(.l) {
+            border-left: 2px solid var(--mute)
+        }
+    </style>
 </head>
+
 <body>
-<main>
-<header>
-<h1><i></i>Yam’s</h1>
-<div class="bar">
-<select id="n" aria-label="Nombre de joueurs"><option value="1">1 joueur</option><option value="2" selected>2 joueurs</option><option value="3">3 joueurs</option><option value="4">4 joueurs</option><option value="5">5 joueurs</option><option value="6">6 joueurs</option></select>
-<button class="reset" id="reset">Nouvelle partie</button>
-</div>
-</header>
-<div class="wrap"><table id="t"></table></div>
-<p class="hint">En haut et sur « Chance », saisis les points. Sur les autres cases, touche une fois pour marquer les points, deux fois pour barrer, trois fois pour vider. Bonus de 35 dès 63 points en haut.</p>
-</main>
-<script>
-window.onerror=function(m,s,l){var d=document.createElement("pre");d.style.cssText="color:#c8372d;white-space:pre-wrap;font-size:13px;padding:8px";d.textContent="Erreur : "+m+" (ligne "+l+")";document.body.appendChild(d)};
-var UP=["1","2","3","4","5","6"],LOW=["Brelan","Carré","Full","Petite suite","Grande suite","Yams","Chance"];
-var ROWS=UP.concat(LOW),KEY="yams-v2",MAX=6;
-// Points fixes des cases à cocher (index de ligne : points). Modifie les valeurs ici.
-var FIX={6:28,7:35,8:25,9:30,10:40,11:50};
-var st={n:2,names:["Joueur 1","Joueur 2","Joueur 3","Joueur 4","Joueur 5","Joueur 6"],s:{}};
-try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&p.n)st=p}}catch(e){}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
-var sel=document.getElementById("n");
-sel.value=st.n;
-function esc(x){return String(x).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}
-function cells(id,cls){var h="";for(var p=0;p<st.n;p++)h+='<td id="'+id+p+'">0</td>';return '<tr class="'+cls+'">'}
-function render(){
-var h='<thead><tr><th class="l"></th>';
-for(var p=0;p<st.n;p++)h+='<th><input data-name="'+p+'" value="'+esc(st.names[p])+'" aria-label="Nom du joueur '+(p+1)+'"></th>';
-h+="</tr></thead><tbody>";
-function row(label,r){var f=FIX[r]!==undefined;var x='<tr><th class="l">'+label+(f?" ("+FIX[r]+")":"")+"</th>";for(var p=0;p<st.n;p++){var v=st.s[r+"_"+p];if(f){x+='<td><button class="cell" data-c="'+r+"_"+p+'" data-s="'+(v||"")+'">'+face(v,r)+"</button></td>";continue}x+='<td><input type="number" inputmode="numeric" min="0" data-k="'+r+"_"+p+'" value="'+(v===undefined?"":v)+'"></td>'}return x+"</tr>"}
-function sum(label,id,cls){var x='<tr class="'+cls+'"><th class="l">'+label+"</th>";for(var p=0;p<st.n;p++)x+='<td id="'+id+p+'">0</td>';return x+"</tr>"}
-for(var i=0;i<6;i++)h+=row(UP[i],i);
-h+=sum("Total haut","up","sum")+sum("Bonus (63 → +35)","bo","sum");
-for(var j=0;j<LOW.length;j++)h+=row(LOW[j],6+j);
-h+=sum("Total bas","lo","sum")+sum("TOTAL","to","tot")+"</tbody>";
-document.getElementById("t").innerHTML=h;
-calc();
-}
-function face(v,r){return v==="ok"?"✓ "+FIX[r]:v==="x"?"✗":"·"}
-function calc(){
-for(var p=0;p<st.n;p++){
-var up=0,lo=0;
-for(var r=0;r<ROWS.length;r++){var k=r+"_"+p,v=FIX[r]!==undefined?(st.s[k]==="ok"?FIX[r]:0):(parseInt(st.s[k],10)||0);if(r<6)up+=v;else lo+=v}
-var bo=up>=63?35:0;
-document.getElementById("up"+p).textContent=up;
-document.getElementById("bo"+p).textContent=bo;
-document.getElementById("lo"+p).textContent=lo;
-document.getElementById("to"+p).textContent=up+bo+lo;
-}}
-document.getElementById("t").addEventListener("click",function(e){
-var b=e.target.closest&&e.target.closest("button.cell");if(!b)return;
-var k=b.dataset.c,r=+k.split("_")[0],c=st.s[k];
-var n=c==="ok"?"x":c==="x"?"":"ok";
-st.s[k]=n;b.dataset.s=n;b.textContent=face(n,r);calc();save();
-});
-document.getElementById("t").addEventListener("input",function(e){
-var t=e.target;
-if(t.dataset.k!==undefined){st.s[t.dataset.k]=t.value;calc();save()}
-else if(t.dataset.name!==undefined){st.names[+t.dataset.name]=t.value;save()}
-});
-sel.addEventListener("change",function(){st.n=+sel.value;save();render()});
-document.getElementById("reset").addEventListener("click",function(){
-if(confirm("Effacer tous les scores et commencer une nouvelle partie ?")){st.s={};save();render()}
-});
-render();
-</script>
+    <main>
+        <header>
+            <h1><i></i>Yam’s</h1>
+            <div class="bar">
+                <select id="n" aria-label="Nombre de joueurs">
+                    <option value="1">1 joueur</option>
+                    <option value="2" selected>2 joueurs</option>
+                    <option value="3">3 joueurs</option>
+                    <option value="4">4 joueurs</option>
+                    <option value="5">5 joueurs</option>
+                    <option value="6">6 joueurs</option>
+                </select>
+                <button class="reset" id="reset">Nouvelle partie</button>
+            </div>
+        </header>
+        <div class="wrap">
+            <table id="t"></table>
+        </div>
+        <p class="hint">En haut et sur les deux chances, saisis les points. Sur les autres cases, touche une fois pour
+            marquer les points, deux fois pour barrer, trois fois pour vider. Bonus de 35 dès 63 points en haut.</p>
+    </main>
+    <script>
+        window.onerror = function (m, s, l) {var d = document.createElement("pre"); d.style.cssText = "color:#c8372d;white-space:pre-wrap;font-size:13px;padding:8px"; d.textContent = "Erreur : " + m + " (ligne " + l + ")"; document.body.appendChild(d)};
+        var UP = ["1", "2", "3", "4", "5", "6"], LOW = ["Brelan", "Carré", "Full", "Grande suite", "Petite suite", "Yams", "Grande chance", "Petite chance"];
+        var ROWS = UP.concat(LOW), KEY = "yams-v2", MAX = 6;
+        // Points fixes des cases à cocher (index de ligne : points). Modifie les valeurs ici.
+        var FIX = {7: 35, 8: 25, 9: 40, 10: 30, 11: 50};
+        var st = {n: 2, names: ["Joueur 1", "Joueur 2", "Joueur 3", "Joueur 4", "Joueur 5", "Joueur 6"], s: {}};
+        try {var raw = localStorage.getItem(KEY); if (raw) {var p = JSON.parse(raw); if (p && p.n) st = p} } catch (e) { }
+        function save() {try {localStorage.setItem(KEY, JSON.stringify(st))} catch (e) { } }
+        var sel = document.getElementById("n");
+        sel.value = st.n;
+        function esc(x) {return String(x).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;")}
+        function cells(id, cls) {var h = ""; for (var p = 0; p < st.n; p++)h += '<td id="' + id + p + '">0</td>'; return '<tr class="' + cls + '">'}
+        function render() {
+            var h = '<thead><tr><th class="l"></th>';
+            for (var p = 0; p < st.n; p++)h += '<th><input data-name="' + p + '" value="' + esc(st.names[p]) + '" aria-label="Nom du joueur ' + (p + 1) + '"></th>';
+            h += "</tr></thead><tbody>";
+            function row(label, r) {var f = FIX[r] !== undefined; var x = '<tr><th class="l">' + label + (f ? " (" + FIX[r] + ")" : "") + "</th>"; for (var p = 0; p < st.n; p++) {var v = st.s[r + "_" + p]; if (f) {x += '<td><button class="cell" data-c="' + r + "_" + p + '" data-s="' + (v || "") + '">' + face(v, r) + "</button></td>"; continue} x += '<td><input type="number" inputmode="numeric" min="0" data-k="' + r + "_" + p + '" value="' + (v === undefined ? "" : v) + '"></td>'} return x + "</tr>"}
+            function sum(label, id, cls) {var x = '<tr class="' + cls + '"><th class="l">' + label + "</th>"; for (var p = 0; p < st.n; p++)x += '<td id="' + id + p + '">0</td>'; return x + "</tr>"}
+            for (var i = 0; i < 6; i++)h += row(UP[i], i);
+            h += sum("Total haut", "up", "sum") + sum("Bonus (63 → +35)", "bo", "sum");
+            for (var j = 0; j < LOW.length; j++) {h += row(LOW[j], 6 + j); if (j == LOW.length - 1) h += sum("Chance (somme)", "ch", "sum")}
+            h += sum("Total bas", "lo", "sum") + sum("TOTAL", "to", "tot") + "</tbody>";
+            document.getElementById("t").innerHTML = h;
+            calc();
+        }
+        function face(v, r) {return v === "ok" ? "✓ " + FIX[r] : v === "x" ? "✗" : "·"}
+        function calc() {
+            for (var p = 0; p < st.n; p++) {
+                var up = 0, lo = 0;
+                for (var r = 0; r < ROWS.length; r++) {var k = r + "_" + p, v = FIX[r] !== undefined ? (st.s[k] === "ok" ? FIX[r] : 0) : (parseInt(st.s[k], 10) || 0); if (r < 6) up += v; else lo += v}
+                var bo = up >= 63 ? 35 : 0;
+                document.getElementById("up" + p).textContent = up;
+                document.getElementById("bo" + p).textContent = bo;
+                document.getElementById("lo" + p).textContent = lo;
+                document.getElementById("ch" + p).textContent = (parseInt(st.s["12_" + p], 10) || 0) + (parseInt(st.s["13_" + p], 10) || 0);
+                document.getElementById("to" + p).textContent = up + bo + lo;
+            }
+        }
+        document.getElementById("t").addEventListener("click", function (e) {
+            var b = e.target.closest && e.target.closest("button.cell"); if (!b) return;
+            var k = b.dataset.c, r = +k.split("_")[0], c = st.s[k];
+            var n = c === "ok" ? "x" : c === "x" ? "" : "ok";
+            st.s[k] = n; b.dataset.s = n; b.textContent = face(n, r); calc(); save();
+        });
+        document.getElementById("t").addEventListener("input", function (e) {
+            var t = e.target;
+            if (t.dataset.k !== undefined) {st.s[t.dataset.k] = t.value; calc(); save()}
+            else if (t.dataset.name !== undefined) {st.names[+t.dataset.name] = t.value; save()}
+        });
+        sel.addEventListener("change", function () {st.n = +sel.value; save(); render()});
+        document.getElementById("reset").addEventListener("click", function () {
+            if (confirm("Effacer tous les scores et commencer une nouvelle partie ?")) {st.s = {}; save(); render()}
+        });
+        render();
+    </script>
 </body>
+
 </html>
